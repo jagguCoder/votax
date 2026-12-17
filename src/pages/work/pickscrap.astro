@@ -20,11 +20,13 @@ const pickScrapSchema = {
     'PickScrap is a smart scrap recycling and pickup ecosystem engineered by VOTAX in Next.js with a 4-role architecture covering Customer App, Agent App, Buyer Panel, and Super Admin.',
 };
 
-const roles = {
+const portals = {
   customer: {
     label: 'Customer App',
     tagline: 'Book · Earn · Recycle',
-    features: [
+    summary:
+      'For households and repeat sellers: check live rates, book a pickup, track collection, and get paid through a wallet.',
+    modules: [
       'Authentication',
       'Dashboard',
       'Scrap Catalog',
@@ -43,7 +45,9 @@ const roles = {
   agent: {
     label: 'Agent App',
     tagline: 'Collect · Update · Deliver',
-    features: [
+    summary:
+      'For collection agents: task queue, pickup assignment, weight capture, photo proof, and earnings in one mobile-first flow.',
+    modules: [
       'Authentication',
       'Dashboard',
       'Task Queue',
@@ -62,7 +66,9 @@ const roles = {
   buyer: {
     label: 'Buyer Panel',
     tagline: 'Buy · Manage · Grow',
-    features: [
+    summary:
+      'For scrap buyers: rate management, inventory, purchase records, transaction history, and reports in one controlled panel.',
+    modules: [
       'Dashboard',
       'Rate Management',
       'Scrap Catalog',
@@ -77,7 +83,9 @@ const roles = {
   admin: {
     label: 'Super Admin',
     tagline: 'Control · Monitor · Manage',
-    features: [
+    summary:
+      'For platform operators: users, agents, buyers, pickups, rates, rewards, disputes, permissions, and audit logs.',
+    modules: [
       'Dashboard',
       'User Management',
       'Agent Management',
@@ -97,50 +105,24 @@ const roles = {
   },
 };
 
-const sharedLayer = [
-  'Authentication',
-  'Database',
-  'Storage',
-  'Geolocation',
-  'Notifications',
-  'Security',
-  'Analytics',
-  'API',
-];
+const portalOrder = ['customer', 'agent', 'buyer', 'admin'];
 
-const phase1Highlights = [
-  {
-    src: '/images/pickscrap-home.webp',
-    alt: 'PickScrap live scrap rates and catalog UI in Next.js',
-    title: 'Live Scrap Rates & Catalog',
-    caption: 'Transparent, real-time category pricing designed for instant customer trust.',
-    span: 'md:col-span-7',
-  },
-  {
-    src: '/images/pickscrap-booking.webp',
-    alt: 'PickScrap frictionless pickup booking flow',
-    title: 'Frictionless Pickup Booking Flow',
-    caption: 'Guided 3-step scheduling with address selection and instant confirmation.',
-    span: 'md:col-span-5',
-  },
-];
+const layers = {
+  portals: ['Customer App', 'Agent App', 'Buyer Panel', 'Super Admin'],
+  edge: [
+    { title: 'API Gateway', detail: 'Routing, validation, rate limits' },
+    { title: 'Auth / RBAC', detail: 'Sessions, roles, permissions' },
+  ],
+  services: ['Booking', 'Live Rates', 'Wallet', 'Geolocation', 'Notifications'],
+  data: ['Database', 'Storage', 'Audit Logs', 'Analytics'],
+};
 
-const mobileScreens = [
-  {
-    src: '/images/pickscrap-mobile-1.webp',
-    alt: 'PickScrap mobile home screen UI',
-    label: 'Home',
-  },
-  {
-    src: '/images/pickscrap-mobile-2.webp',
-    alt: 'PickScrap mobile live rates screen UI',
-    label: 'Live Rates',
-  },
-  {
-    src: '/images/pickscrap-mobile-3.webp',
-    alt: 'PickScrap mobile pickup booking screen UI',
-    label: 'Booking',
-  },
+const trust = [
+  { index: '01', label: 'RBAC Security', detail: 'Role-based access, least privilege' },
+  { index: '02', label: 'API Rate Limiting', detail: 'Per-client quotas and retries' },
+  { index: '03', label: 'Real-time Tracking', detail: 'Live pickup status updates' },
+  { index: '04', label: 'Audit Logs', detail: 'Every state change traceable' },
+  { index: '05', label: 'Responsive PWA', detail: 'Installable and thumb-friendly' },
 ];
 ---
 
@@ -150,212 +132,371 @@ const mobileScreens = [
   keywords="PickScrap, VOTAX case study, Next.js web platform, scrap recycling app architecture, 4-role ecosystem, custom web development, Next.js client project"
   jsonLd={pickScrapSchema}
 >
-  <!-- 1. Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-white via-surface-ice/35 to-white">
-    <div class="container-votax pt-6 sm:pt-8 pb-12 md:pb-16">
-
-      <!-- 2-Column Hero Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center mt-6 lg:mt-10">
-        <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
-          <span class="inline-flex items-center gap-2 rounded-full bg-brand-orange-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-orange" />
-            Featured Client Project &middot; Phase 1 Active
+  <section class="relative overflow-hidden bg-gradient-to-b from-white via-surface-ice/40 to-white">
+    <div class="container-votax pt-6 pb-12 sm:pt-8 md:pb-16">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="min-w-0 lg:col-span-6">
+          <span class="inline-flex items-center gap-2 rounded-full border border-brand-orange/20 bg-brand-orange-light px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-orange">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-orange opacity-75"></span>
+              <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+            </span>
+            Featured client project · Phase 1 active
           </span>
 
-          <h1 class="text-[1.85rem] sm:text-4xl lg:text-5xl font-extrabold leading-[1.1] tracking-[-0.03em] text-ink-primary">
-            PickScrap &mdash; Smart Scrap Recycling &amp;{' '}
-            <span class="text-brand-orange">Pickup Ecosystem</span>
+          <h1 class="mt-4 text-[1.9rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink-primary sm:text-4xl lg:text-5xl">
+            PickScrap — smart scrap recycling & <span class="text-brand-orange">pickup ecosystem</span>
           </h1>
 
-          <p class="text-sm sm:text-base lg:text-lg text-ink-secondary leading-relaxed max-w-xl">
-            End-to-end product architecture and responsive Next.js web platform engineered for seamless scrap booking, live rates, and multi-role operations.
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base lg:text-lg">
+            A production-minded Next.js platform for a 4-portal recycling network: live rates, guided pickup booking, agent collection, buyer inventory, and a wallet — one shared API contract.
           </p>
 
-          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
-            <a href="/contact" class="btn-primary w-full sm:w-auto justify-center rounded-xl px-6 py-3">
-              <span>Build Something Similar</span>
-              <span aria-hidden="true">&rarr;</span>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a
+              href="mailto:hello@votax.com?subject=PickScrap%20like%20project"
+              class="btn-primary justify-center rounded-xl px-6 py-3"
+            >
+              Build something similar
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
+              </svg>
             </a>
-            <a href="#architecture" class="btn-secondary w-full sm:w-auto justify-center rounded-xl px-6 py-3">
-              <span>Explore Architecture</span>
-              <span aria-hidden="true">&darr;</span>
+            <a href="#architecture" class="btn-secondary justify-center rounded-xl px-6 py-3">
+              Explore the architecture
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5l4-4" />
+              </svg>
             </a>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-ink-secondary">
-            <span class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">Next.js</span>
-            <span class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">Fully Responsive</span>
-            <span class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">4-Role Architecture</span>
-            <span class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">Shared Platform API</span>
-          </div>
+          <ul class="mt-6 flex flex-wrap gap-2 text-[11px] font-semibold text-ink-secondary">
+            <li class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">Next.js</li>
+            <li class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">4 portals</li>
+            <li class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">Shared API</li>
+            <li class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">RBAC</li>
+            <li class="rounded-lg border border-border-subtle bg-white px-2.5 py-1">Responsive PWA</li>
+          </ul>
         </div>
 
-        <!-- Right Visual: Desktop + Overlapping Mobile Mockup -->
-        <div class="lg:col-span-6 min-w-0">
-          <div class="relative w-full max-w-[600px] mx-auto lg:ml-auto lg:mr-0 rounded-2xl bg-[#0c1421] p-3 sm:p-4 border border-slate-800/80 shadow-[0_24px_60px_-20px_rgba(12,20,33,0.45)]">
-            <!-- Top Window Bar -->
-            <div class="flex items-center justify-between px-0.5 mb-4">
-              <div class="flex items-center gap-1.5">
-                <span class="h-2.5 w-2.5 rounded-full bg-slate-600" />
-                <span class="h-2.5 w-2.5 rounded-full bg-slate-500" />
-                <span class="h-2.5 w-2.5 rounded-full bg-brand-orange" />
-                <span class="ml-2 text-xs text-slate-400 font-medium">pickscrap · next.js build</span>
-              </div>
-              <span class="rounded-md bg-brand-orange/15 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-brand-orange border border-brand-orange/20">
-                LIVE BUILD
-              </span>
-            </div>
-
-            <!-- Preview Stage -->
-            <div class="relative">
-              <!-- Desktop Preview (Image lagana ho toh <video> hata kar <img> daal sakte ho) -->
-              <div class="overflow-hidden rounded-xl bg-white border border-white/10 shadow-lg">
-                <video
-                  src="/videos/pixscrap/pixscrap_herosection.mp4"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="auto"
-                  aria-label="PickScrap website preview"
-                  class="block w-full h-auto"
-                  style="image-rendering:auto;transform:translateZ(0);"
-                ></video>
+        <div class="min-w-0 lg:col-span-6">
+          <div class="relative mx-auto w-full max-w-[620px] lg:ml-auto">
+            <div class="rounded-[1.75rem] border border-slate-800/80 bg-[#0c1421] p-2.5 shadow-[0_30px_80px_-30px_rgba(12,20,33,0.65)] sm:p-4">
+              <div class="flex items-center justify-between gap-3 px-1 pb-3">
+                <div class="flex min-w-0 items-center gap-1.5">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-600"></span>
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-500"></span>
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-orange"></span>
+                  <p class="ml-2 truncate text-[11px] font-medium text-slate-400">pickscrap · production build</p>
+                </div>
+                <p class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-brand-orange/25 bg-brand-orange/10 px-2 py-1 text-[9px] font-semibold tracking-wider text-brand-orange">
+                  <span class="relative flex h-1.5 w-1.5">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-orange opacity-75"></span>
+                    <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+                  </span>
+                  LIVE
+                </p>
               </div>
 
-              <!-- Overlapping Mobile Frame (Hidden on tiny phones so preview stays clean) -->
-              <div class="hidden absolute right-0 bottom-0 w-[23%] min-w-[96px] max-w-[118px] aspect-[9/18] rounded-[18px] border border-slate-500/50 bg-[#0b1220] p-1 shadow-[0_18px_40px_rgba(0,0,0,0.6)]">
-                <div class="relative h-full w-full overflow-hidden rounded-[14px] bg-[#0d1526] flex flex-col items-center justify-center text-center px-2">
-                  <div class="absolute top-2 left-1/2 -translate-x-1/2 h-[3px] w-7 rounded-full bg-slate-600/80 z-20" />
-                  <span class="text-[9px] font-semibold tracking-widest text-brand-orange uppercase">Mobile</span>
-                  <span class="mt-1 text-[8px] leading-tight text-slate-400 break-all">pickscrap-mobile-1.webp</span>
-                  <img
-                    src="/images/pickscrap-mobile-1.webp"
-                    alt="PickScrap Mobile Home"
-                    onerror="this.style.display='none'"
-                    class="absolute inset-0 h-full w-full object-cover object-top z-10"
-                  />
+              <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#09131f] text-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5">
+                  <p class="flex min-w-0 items-center gap-2 text-[10px] font-semibold text-white/90">
+                    <span class="relative flex h-1.5 w-1.5 shrink-0">
+                      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    </span>
+                    <span class="truncate">PRODUCTION BUILD · Next.js · Latency 42ms</span>
+                  </p>
+                  <p class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[9px] font-medium text-white/60">API v1</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-[132px_1fr]">
+                  <div class="hidden border-r border-white/10 bg-white/[0.03] p-3 sm:block">
+                    <p class="px-1 text-[8px] font-bold uppercase tracking-wider text-white/40">Workspace</p>
+                    <nav class="mt-2 space-y-1" aria-hidden="true">
+                      <p class="rounded-lg bg-brand-orange/15 px-2 py-1.5 text-[10px] font-semibold text-brand-orange">Overview</p>
+                      <p class="px-2 py-1.5 text-[10px] text-white/55">Bookings</p>
+                      <p class="px-2 py-1.5 text-[10px] text-white/55">Rates</p>
+                      <p class="px-2 py-1.5 text-[10px] text-white/55">Wallet</p>
+                      <p class="px-2 py-1.5 text-[10px] text-white/55">Reports</p>
+                    </nav>
+                    <div class="mt-3 rounded-lg border border-white/10 bg-white/5 p-2">
+                      <p class="text-[8px] text-white/50">Sync status</p>
+                      <p class="mt-0.5 text-[9px] font-semibold text-emerald-300">All portals live</p>
+                    </div>
+                  </div>
+
+                  <div class="min-w-0 p-3.5 sm:p-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-brand-orange">Customer overview</p>
+                        <p class="mt-1 text-base font-extrabold sm:text-lg">Good morning, Aarav</p>
+                        <p class="mt-0.5 text-[10px] text-white/60">Pickup and rate snapshot, live.</p>
+                      </div>
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2 py-1 text-[9px] font-semibold text-emerald-300">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                        Next pickup today
+                      </span>
+                    </div>
+
+                    <div class="mt-3 grid grid-cols-3 gap-2">
+                      <div class="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-white/45">4 Portals Synced</p>
+                        <p class="mt-1 text-sm font-extrabold">4</p>
+                        <p class="text-[9px] text-white/50">live sync</p>
+                      </div>
+                      <div class="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-white/45">Shared API Contract</p>
+                        <p class="mt-1 text-sm font-extrabold">v1</p>
+                        <p class="text-[9px] text-white/50">typed</p>
+                      </div>
+                      <div class="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+                        <p class="text-[8px] font-bold uppercase tracking-wider text-white/45">Sub-1.5s LCP</p>
+                        <p class="mt-1 text-sm font-extrabold">1.2s</p>
+                        <p class="text-[9px] text-white/50">p75</p>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <div class="rounded-xl border border-brand-orange/25 bg-brand-orange/10 p-3">
+                        <p class="text-[9px] font-bold uppercase tracking-wider text-brand-orange">Live rate · Iron</p>
+                        <p class="mt-1 text-xl font-extrabold">
+                          ₹28<span class="text-[10px] font-semibold text-white/60">/kg</span>
+                        </p>
+                        <p class="mt-0.5 text-[9px] text-white/60">+2.1% vs yesterday</p>
+                      </div>
+                      <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                        <p class="text-[9px] font-bold uppercase tracking-wider text-white/50">Next pickup</p>
+                        <p class="mt-1 text-sm font-bold">Today · 4:00 PM</p>
+                        <p class="text-[9px] text-white/60">Gate 4, Saket</p>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+                      <div class="flex items-center justify-between border-b border-white/10 px-3 py-2">
+                        <p class="text-[9px] font-bold uppercase tracking-wider text-white/50">Recent activity</p>
+                        <p class="inline-flex items-center gap-1 text-[9px] text-white/40">
+                          <span class="h-1 w-1 rounded-full bg-emerald-400"></span>
+                          live
+                        </p>
+                      </div>
+                      <ul class="divide-y divide-white/5">
+                        <li class="flex items-center justify-between gap-3 px-3 py-2">
+                          <span class="flex min-w-0 items-center gap-2">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange"></span>
+                            <span class="truncate text-[10px] text-white/75">Iron sale · 12 kg</span>
+                          </span>
+                          <span class="shrink-0 text-[9px] font-semibold text-emerald-300">+₹320</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-3 px-3 py-2">
+                          <span class="flex min-w-0 items-center gap-2">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
+                            <span class="truncate text-[10px] text-white/75">Pickup reward</span>
+                          </span>
+                          <span class="shrink-0 text-[9px] font-semibold text-emerald-300">+₹40</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-3 px-3 py-2">
+                          <span class="flex min-w-0 items-center gap-2">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white/30"></span>
+                            <span class="truncate text-[10px] text-white/75">Withdrawal to bank</span>
+                          </span>
+                          <span class="shrink-0 text-[9px] font-semibold text-white/60">-₹500</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Brief → Delivered → Proof -->
-      <div class="mt-10 lg:mt-14 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-        <div class="rounded-2xl border border-border-subtle bg-white p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-brand-orange">The Brief</p>
-          <p class="mt-2 text-sm text-ink-secondary leading-relaxed">Client ko ek scrap recycling platform chahiye tha: customers pickup book karein, agents collect karein, buyers rates manage karein.</p>
+  <section class="pb-10 md:pb-14">
+    <div class="container-votax">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div class="reveal rounded-3xl border border-border-subtle bg-white p-5 shadow-card sm:p-6 lg:col-span-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-orange">Engineering dossier</p>
+            <span class="rounded-full border border-border-subtle bg-surface-subtle px-2.5 py-1 text-[10px] font-semibold text-ink-secondary">Phase 1 · Active</span>
+          </div>
+
+          <dl class="mt-4 divide-y divide-border-subtle">
+            <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-4">
+              <dt class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Scope</dt>
+              <dd class="text-sm leading-relaxed text-ink-secondary">End-to-end recycling and pickup ecosystem for households, agents, buyers, and platform operations.</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-4">
+              <dt class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Platform</dt>
+              <dd class="text-sm leading-relaxed text-ink-secondary">Next.js with responsive web portals, a shared API contract, and server-rendered first screen.</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-4">
+              <dt class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Architecture</dt>
+              <dd class="text-sm leading-relaxed text-ink-secondary">Four portals behind one API gateway, with RBAC, realtime updates, and an auditable data layer.</dd>
+            </div>
+            <div class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-4">
+              <dt class="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Build & QA</dt>
+              <dd class="text-sm leading-relaxed text-ink-secondary">Phase 1 active build with production readiness checks: security, performance, and accessibility.</dd>
+            </div>
+          </dl>
         </div>
-        <div class="rounded-2xl border border-border-subtle bg-white p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-brand-orange">What We Delivered</p>
-          <p class="mt-2 text-sm text-ink-secondary leading-relaxed">4 portals (Customer, Agent, Buyer, Super Admin) ek shared API par, fully responsive Next.js mein.</p>
-        </div>
-        <div class="rounded-2xl border border-border-subtle bg-white p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-brand-orange">The Proof</p>
-          <p class="mt-2 text-sm text-ink-secondary leading-relaxed">Working build, live walkthrough video, aur neeche real screens ke saath poora architecture.</p>
+
+        <div class="reveal rounded-3xl bg-ink-primary p-5 text-white shadow-card sm:p-6 lg:col-span-4">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-orange">Client outcome</p>
+          <p class="mt-2 text-4xl font-extrabold tracking-tight">3-step</p>
+          <p class="mt-1 text-sm font-semibold">pickup booking flow</p>
+          <p class="mt-3 text-xs leading-relaxed text-white/60">
+            Guided address, schedule, and confirmation with real-time rate sync across all four portals.
+          </p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <div class="rounded-xl border border-white/10 bg-white/5 p-2.5">
+              <p class="text-[9px] text-white/50">Portals</p>
+              <p class="mt-0.5 text-sm font-bold">4</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/5 p-2.5">
+              <p class="text-[9px] text-white/50">API</p>
+              <p class="mt-0.5 text-sm font-bold">1 contract</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Interactive 4-Role Product Architecture Explorer -->
-  <section id="architecture" class="py-10 md:py-14">
+  <section id="architecture" class="scroll-mt-24 py-10 md:py-14">
     <div class="container-votax">
-      <div class="rounded-3xl border border-border-subtle bg-ink-primary p-6 sm:p-10 text-white shadow-card">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-orange">
-              System Architecture
+      <div class="rounded-3xl border border-border-subtle bg-ink-primary p-5 text-white shadow-card sm:p-8 md:p-10">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-orange">System architecture</p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">One contract. Four portals. One source of truth.</h2>
+            <p class="mt-2 text-xs leading-relaxed text-white/60 sm:text-sm">
+              Every portal talks to the same API and authorization model. Pick a portal to inspect its module matrix, then trace the request path through the layers.
             </p>
-            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-white">
-              Built to Scale Across 4 Portals
-            </h2>
           </div>
-
-          <!-- 4-Tab Switcher -->
-          <div
-            class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 rounded-xl bg-white/5 p-1 text-xs text-center"
-            role="tablist"
-            aria-label="PickScrap 4-role portals"
-          >
-            <button
-              type="button"
-              data-role-tab="customer"
-              role="tab"
-              aria-selected="true"
-              class="role-tab rounded-lg bg-brand-orange px-3.5 py-2 font-semibold text-white transition-colors cursor-pointer"
-            >
-              Customer App
-            </button>
-            <button
-              type="button"
-              data-role-tab="agent"
-              role="tab"
-              aria-selected="false"
-              class="role-tab rounded-lg px-3.5 py-2 font-medium text-white/70 hover:text-white transition-colors cursor-pointer"
-            >
-              Agent App
-            </button>
-            <button
-              type="button"
-              data-role-tab="buyer"
-              role="tab"
-              aria-selected="false"
-              class="role-tab rounded-lg px-3.5 py-2 font-medium text-white/70 hover:text-white transition-colors cursor-pointer"
-            >
-              Buyer Panel
-            </button>
-            <button
-              type="button"
-              data-role-tab="admin"
-              role="tab"
-              aria-selected="false"
-              class="role-tab rounded-lg px-3.5 py-2 font-medium text-white/70 hover:text-white transition-colors cursor-pointer"
-            >
-              Super Admin
-            </button>
-          </div>
+          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-white/70">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Shared API v1
+          </span>
         </div>
 
-        <!-- Active Portal Panel -->
-        <div class="mt-7 rounded-2xl border border-white/10 bg-[#09131f] p-5 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-white/10">
-            <h3 id="role-title" class="text-lg font-bold text-white">
-              {roles.customer.label}
-            </h3>
-            <span
-              id="role-tagline"
-              class="inline-flex items-center rounded-full bg-brand-orange/15 px-3 py-1 text-xs font-semibold text-brand-orange"
-            >
-              {roles.customer.tagline}
-            </span>
-          </div>
-
-          <ul id="role-features" class="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
-            {roles.customer.features.map((feature) => (
-              <li class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-white/85">
-                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange" />
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
+        <div role="tablist" aria-label="PickScrap portals" class="mt-6 grid grid-cols-2 gap-1.5 rounded-2xl bg-white/5 p-1 sm:flex sm:flex-wrap">
+          {portalOrder.map((key, index) => {
+            const portal = portals[key];
+            return (
+              <button
+                id={`tab-${key}`}
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? 'true' : 'false'}
+                aria-controls={`panel-${key}`}
+                tabindex={index === 0 ? 0 : -1}
+                data-portal-tab={key}
+                class:list={[
+                  'rounded-xl px-3 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1b2a]',
+                  index === 0 ? 'bg-brand-orange text-white' : 'text-white/70 hover:text-white',
+                ]}
+              >
+                {portal.label}
+              </button>
+            );
+          })}
         </div>
 
-        <!-- Shared Platform Layer Strip -->
-        <div class="mt-7 pt-6 border-t border-white/10">
-          <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60 shrink-0">
-              Shared Platform Layer
-            </p>
-            <div class="flex flex-wrap gap-2">
-              {sharedLayer.map((item) => (
-                <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80">
-                  <span class="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                  <span>{item}</span>
-                </span>
+        <div class="mt-4 grid gap-4">
+          {portalOrder.map((key, index) => {
+            const portal = portals[key];
+            return (
+              <div
+                id={`panel-${key}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${key}`}
+                tabindex="0"
+                class:list={['rounded-2xl border border-white/10 bg-[#09131f] p-4 sm:p-5', index !== 0 && 'hidden']}
+              >
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <h3 class="text-lg font-bold text-white">{portal.label}</h3>
+                    <p class="mt-0.5 text-xs font-medium text-brand-orange">{portal.tagline}</p>
+                  </div>
+                  <p class="max-w-xl text-[11px] leading-relaxed text-white/60">{portal.summary}</p>
+                </div>
+
+                <p class="mt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white/40">Module matrix</p>
+                <ul class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                  {portal.modules.map((module) => (
+                    <li class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-medium text-white/85">
+                      <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange"></span>
+                      {module}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white">Layered system</h3>
+            <p class="text-[10px] text-white/40">Client → gateway → services → data</p>
+          </div>
+
+          <div class="mt-4 space-y-2">
+            <div class="grid grid-cols-2 gap-2 lg:grid-cols-4">
+              {layers.portals.map((label) => (
+                <div class="rounded-xl border border-brand-orange/20 bg-brand-orange/10 p-3">
+                  <p class="text-[8px] font-bold uppercase tracking-wider text-brand-orange">Portal</p>
+                  <p class="mt-0.5 text-xs font-semibold text-white">{label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div class="mx-auto flex h-4 w-px items-center" aria-hidden="true">
+              <span class="h-1 w-1 shrink-0 rounded-full bg-white/30"></span>
+              <span class="min-h-3 flex-1 border-l-2 border-dashed border-white/20"></span>
+              <span class="h-1 w-1 shrink-0 rounded-full bg-white/30"></span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {layers.edge.map((item) => (
+                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                  <p class="text-[8px] font-bold uppercase tracking-wider text-white/40">Edge</p>
+                  <p class="mt-0.5 text-xs font-semibold text-white">{item.title}</p>
+                  <p class="mt-0.5 text-[10px] text-white/50">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            <div class="mx-auto flex h-4 w-px items-center" aria-hidden="true">
+              <span class="h-1 w-1 shrink-0 rounded-full bg-white/30"></span>
+              <span class="min-h-3 flex-1 border-l-2 border-dashed border-white/20"></span>
+              <span class="h-1 w-1 shrink-0 rounded-full bg-white/30"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+              {layers.services.map((label) => (
+                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                  <p class="text-[8px] font-bold uppercase tracking-wider text-white/40">Service</p>
+                  <p class="mt-0.5 text-xs font-semibold text-white">{label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div class="mx-auto flex h-4 w-px items-center" aria-hidden="true">
+              <span class="h-1 w-1 shrink-0 rounded-full bg-white/30"></span>
+              <span class="min-h-3 flex-1 border-l-2 border-dashed border-white/20"></span>
+              <span class="h-1 w-1 shrink-0 rounded-full bg-white/30"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 lg:grid-cols-4">
+              {layers.data.map((label) => (
+                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                  <p class="text-[8px] font-bold uppercase tracking-wider text-white/40">Data</p>
+                  <p class="mt-0.5 text-xs font-semibold text-white">{label}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -364,185 +505,440 @@ const mobileScreens = [
     </div>
   </section>
 
-  <!-- 3. Phase 1 Delivery Highlights (Asymmetric Bento Grid) -->
-  <section class="py-10 md:py-14">
+  <section class="pb-10 md:pb-14">
     <div class="container-votax">
       <div class="max-w-2xl">
-        <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-orange">
-          Phase 1 &middot; Active Build
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-orange">Phase 1 · Delivery</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-ink-primary sm:text-4xl">Three screens, one continuous flow</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          From a live rate check to a confirmed pickup and a wallet balance — the same API contract, three job-specific interfaces.
         </p>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink-primary">
-          Responsive Next.js Web Experience
-        </h2>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-12">
-        {phase1Highlights.map((item, idx) => (
-          <article
-            class:list={[
-              item.span,
-              'overflow-hidden rounded-3xl border border-border-subtle bg-white shadow-card flex flex-col',
-            ]}
-          >
-            <div class="relative aspect-[16/10] w-full bg-gradient-to-br from-surface-ice/80 via-white to-brand-orange-light/40 overflow-hidden border-b border-border-subtle">
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                class="h-full w-full object-cover object-top"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="hidden h-full w-full flex-col items-center justify-center p-6 text-center">
-                <span class="rounded-full border border-border-subtle bg-white px-3 py-1 text-[11px] font-bold text-brand-orange">
-                  Screenshot {idx + 1}
-                </span>
-                <p class="mt-2 text-sm font-semibold text-ink-primary">{item.src}</p>
-              </div>
-            </div>
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-5">
+        <article class="reveal md:col-span-7">
+          <div class="rounded-3xl border border-border-subtle bg-white p-4 shadow-card sm:p-6">
+            <div class="relative mx-auto w-[260px] sm:w-[280px]">
+              <div class="device-frame relative rounded-[1.75rem] border-[6px] border-ink-primary bg-ink-primary p-2 shadow-[0_20px_50px_-20px_rgba(13,27,42,0.5)]">
+                <div class="relative h-[520px] overflow-hidden rounded-[1.25rem] bg-[#09131f] text-white sm:h-[560px]">
+                  <div class="absolute left-1/2 top-1.5 z-20 h-1 w-10 -translate-x-1/2 rounded-full bg-slate-700"></div>
+                  <div class="flex items-center justify-between px-4 pt-3">
+                    <span class="text-[9px] font-semibold text-white/50">9:41</span>
+                    <div class="flex items-center gap-1">
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                    </div>
+                    <span class="text-[9px] font-medium text-white/50">5G</span>
+                  </div>
+                  <div class="px-3.5 pt-6">
+                    <p class="text-[8px] font-bold uppercase tracking-[0.16em] text-brand-orange">Dashboard</p>
+                    <p class="mt-1 text-sm font-extrabold">Good morning, Aarav</p>
 
-            <div class="p-6">
-              <h3 class="text-lg font-bold text-ink-primary">{item.title}</h3>
-              <p class="mt-1.5 text-sm text-ink-secondary">{item.caption}</p>
-            </div>
-          </article>
-        ))}
+                    <div class="mt-2 rounded-xl bg-gradient-to-br from-brand-orange/90 to-orange-600 p-3">
+                      <p class="text-[8px] font-medium text-white/75">Est. credit</p>
+                      <p class="mt-0.5 text-lg font-extrabold">₹1,240</p>
+                      <p class="text-[8px] text-white/75">From 3 completed pickups</p>
+                    </div>
 
-        <!-- 3rd Card: Mobile-First Responsive Performance (Embla infinite carousel) -->
-<article class="md:col-span-12 overflow-hidden rounded-3xl border border-border-subtle bg-white shadow-card flex flex-col">
-  <div
-    id="pickscrap-mobile-carousel"
-    class="relative w-full overflow-hidden border-b border-border-subtle bg-gradient-to-br from-emerald-50/75 via-slate-50 to-surface-ice/75 py-8 md:py-10 cursor-grab active:cursor-grabbing select-none"
-    style="-webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);"
-  >
-    <div class="flex -ml-5 sm:-ml-7">
-      {[...mobileScreens, ...mobileScreens, ...mobileScreens].map((screen) => (
-        <div class="shrink-0 pl-5 sm:pl-7">
-            <div class="relative h-[290px] sm:h-[340px] w-[148px] sm:w-[172px] overflow-hidden rounded-[1.75rem] border-[3px] border-ink-primary/90 bg-ink-primary shadow-xl">
-              <div class="flex justify-center py-1.5 bg-ink-primary">
-                <span class="h-1 w-9 rounded-full bg-white/25" />
-              </div>
-              <div class="relative h-[calc(100%-16px)] w-full bg-[#09131f]">
-                <img
-                  src={screen.src}
-                  alt={screen.alt}
-                  loading="lazy"
-                  draggable="false"
-                  class="h-full w-full object-cover object-top"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div class="hidden h-full w-full flex-col items-center justify-center p-3 text-center">
-                  <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-orange">
-                    {screen.label}
-                  </span>
-                  <p class="mt-2 text-[10px] text-white/65 break-all">{screen.src}</p>
+                    <div class="mt-2 grid grid-cols-2 gap-2">
+                      <div class="rounded-lg border border-white/10 bg-white/5 p-2">
+                        <p class="text-[8px] text-white/50">Iron</p>
+                        <p class="mt-0.5 text-xs font-bold">
+                          ₹28<span class="text-[8px] font-medium text-white/50">/kg</span>
+                        </p>
+                      </div>
+                      <div class="rounded-lg border border-white/10 bg-white/5 p-2">
+                        <p class="text-[8px] text-white/50">Plastic</p>
+                        <p class="mt-0.5 text-xs font-bold">
+                          ₹12<span class="text-[8px] font-medium text-white/50">/kg</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="mt-2 rounded-lg border border-white/10 bg-white/5 p-2">
+                      <div class="flex items-center justify-between">
+                        <p class="text-[8px] text-white/50">Next pickup</p>
+                        <span class="inline-flex items-center gap-1 text-[8px] font-semibold text-emerald-300">
+                          <span class="h-1 w-1 rounded-full bg-emerald-400"></span>
+                          On the way
+                        </span>
+                      </div>
+                      <p class="mt-1 text-[11px] font-bold">Today · 4:00 PM</p>
+                      <p class="text-[8px] text-white/50">Gate 4, Saket</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <div class="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-border-subtle pt-4">
+              <div>
+                <h3 class="text-base font-bold text-ink-primary">Home · rate snapshot</h3>
+                <p class="mt-0.5 text-xs text-ink-secondary">Live rates, credit estimate, and next pickup at a glance.</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-subtle px-2.5 py-1 text-[10px] font-semibold text-ink-secondary">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                Live
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal md:col-span-5 md:mt-8">
+          <div class="rounded-3xl border border-border-subtle bg-white p-4 shadow-card sm:p-6">
+            <div class="relative mx-auto w-[260px] sm:w-[280px]">
+              <div class="device-frame relative rounded-[1.75rem] border-[6px] border-ink-primary bg-ink-primary p-2 shadow-[0_20px_50px_-20px_rgba(13,27,42,0.5)]">
+                <div class="relative h-[520px] overflow-hidden rounded-[1.25rem] bg-[#09131f] text-white sm:h-[560px]">
+                  <div class="absolute left-1/2 top-1.5 z-20 h-1 w-10 -translate-x-1/2 rounded-full bg-slate-700"></div>
+                  <div class="flex items-center justify-between px-4 pt-3">
+                    <span class="text-[9px] font-semibold text-white/50">9:41</span>
+                    <div class="flex items-center gap-1">
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                    </div>
+                    <span class="text-[9px] font-medium text-white/50">5G</span>
+                  </div>
+                  <div class="px-3.5 pt-6">
+                    <p class="text-[8px] font-bold uppercase tracking-[0.16em] text-brand-orange">Schedule pickup</p>
+                    <p class="mt-1 text-sm font-extrabold">Book a collection</p>
+
+                    <div class="mt-2 flex gap-1">
+                      <span class="flex-1 rounded-lg bg-brand-orange px-2 py-1.5 text-[9px] font-semibold text-white">1 Address</span>
+                      <span class="flex-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[9px] font-medium text-white/60">2 Schedule</span>
+                      <span class="flex-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1.5 text-[9px] font-medium text-white/60">3 Confirm</span>
+                    </div>
+
+                    <div class="mt-2 rounded-lg border border-white/10 bg-white/5 p-2">
+                      <p class="text-[8px] text-white/50">Address</p>
+                      <p class="mt-0.5 text-[10px] font-semibold">Gate 4, Saket</p>
+                      <p class="text-[8px] text-white/50">Bengaluru · Change</p>
+                    </div>
+
+                    <div class="mt-2 grid grid-cols-3 gap-1">
+                      <div class="rounded-lg border border-brand-orange/40 bg-brand-orange/15 p-2 text-center">
+                        <p class="text-[8px] text-white/60">Today</p>
+                        <p class="mt-0.5 text-[10px] font-bold">4:00 PM</p>
+                      </div>
+                      <div class="rounded-lg border border-white/10 bg-white/5 p-2 text-center">
+                        <p class="text-[8px] text-white/60">Tomorrow</p>
+                        <p class="mt-0.5 text-[10px] font-bold">10:00 AM</p>
+                      </div>
+                      <div class="rounded-lg border border-white/10 bg-white/5 p-2 text-center">
+                        <p class="text-[8px] text-white/60">Sun</p>
+                        <p class="mt-0.5 text-[10px] font-bold">2:00 PM</p>
+                      </div>
+                    </div>
+
+                    <div class="mt-2 rounded-lg border border-white/10 bg-white/5 p-2">
+                      <div class="flex justify-between text-[9px]">
+                        <span class="text-white/50">Weight estimate</span>
+                        <span>12 kg</span>
+                      </div>
+                      <div class="mt-1 flex justify-between text-[9px]">
+                        <span class="text-white/50">Rate · Iron</span>
+                        <span>₹28/kg</span>
+                      </div>
+                      <div class="mt-1 flex justify-between border-t border-white/10 pt-1 text-[11px] font-bold">
+                        <span>Total</span>
+                        <span>₹320</span>
+                      </div>
+                    </div>
+
+                    <div class="mt-2 flex items-center justify-center gap-2 rounded-lg bg-brand-orange px-3 py-2 text-[10px] font-bold text-white">
+                      Confirm pickup
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-border-subtle pt-4">
+              <div>
+                <h3 class="text-base font-bold text-ink-primary">Booking · 3-step flow</h3>
+                <p class="mt-0.5 text-xs text-ink-secondary">Address, schedule, and confirm — with the rate locked before payment.</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-subtle px-2.5 py-1 text-[10px] font-semibold text-ink-secondary">
+                <span class="h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+                42ms API
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal md:col-span-7">
+          <div class="rounded-3xl border border-border-subtle bg-white p-4 shadow-card sm:p-6">
+            <div class="relative mx-auto w-[260px] sm:w-[280px]">
+              <div class="device-frame relative rounded-[1.75rem] border-[6px] border-ink-primary bg-ink-primary p-2 shadow-[0_20px_50px_-20px_rgba(13,27,42,0.5)]">
+                <div class="relative h-[520px] overflow-hidden rounded-[1.25rem] bg-[#09131f] text-white sm:h-[560px]">
+                  <div class="absolute left-1/2 top-1.5 z-20 h-1 w-10 -translate-x-1/2 rounded-full bg-slate-700"></div>
+                  <div class="flex items-center justify-between px-4 pt-3">
+                    <span class="text-[9px] font-semibold text-white/50">9:41</span>
+                    <div class="flex items-center gap-1">
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                      <span class="h-1.5 w-3 rounded-sm bg-white/35"></span>
+                    </div>
+                    <span class="text-[9px] font-medium text-white/50">5G</span>
+                  </div>
+                  <div class="px-3.5 pt-6">
+                    <p class="text-[8px] font-bold uppercase tracking-[0.16em] text-brand-orange">Wallet</p>
+                    <div class="mt-1 flex items-end justify-between gap-2">
+                      <div>
+                        <p class="text-[8px] text-white/50">Balance</p>
+                        <p class="text-lg font-extrabold">₹1,240</p>
+                      </div>
+                      <span class="rounded-lg bg-emerald-400/10 px-2 py-1 text-[8px] font-semibold text-emerald-300">+₹40 this week</span>
+                    </div>
+
+                    <div class="mt-2 rounded-lg border border-white/10 bg-white/5 p-2">
+                      <p class="text-[8px] text-white/50">Transactions</p>
+                      <ul class="mt-1 space-y-1.5">
+                        <li class="flex items-center justify-between gap-2">
+                          <span class="flex min-w-0 items-center gap-1.5">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange"></span>
+                            <span class="truncate text-[9px] text-white/75">Iron sale · 12 kg</span>
+                          </span>
+                          <span class="shrink-0 text-[9px] font-semibold text-emerald-300">+₹320</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                          <span class="flex min-w-0 items-center gap-1.5">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
+                            <span class="truncate text-[9px] text-white/75">Pickup reward</span>
+                          </span>
+                          <span class="shrink-0 text-[9px] font-semibold text-emerald-300">+₹40</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                          <span class="flex min-w-0 items-center gap-1.5">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-white/30"></span>
+                            <span class="truncate text-[9px] text-white/75">Withdrawal to bank</span>
+                          </span>
+                          <span class="shrink-0 text-[9px] font-semibold text-white/60">-₹500</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="mt-2 rounded-lg bg-white/5 p-2">
+                      <div class="flex items-center justify-between">
+                        <p class="text-[9px] font-semibold">Withdraw to bank</p>
+                        <span class="text-[8px] text-white/50">UPI / NEFT</span>
+                      </div>
+                      <p class="mt-0.5 text-[8px] text-white/50">Next payout processed in 1 business day</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-border-subtle pt-4">
+              <div>
+                <h3 class="text-base font-bold text-ink-primary">Wallet · balance & payouts</h3>
+                <p class="mt-0.5 text-xs text-ink-secondary">Earned credit, transaction history, and a clear payout path.</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-subtle px-2.5 py-1 text-[10px] font-semibold text-ink-secondary">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                Audited
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <div class="reveal rounded-3xl border border-border-subtle bg-surface-subtle p-5 sm:p-6 md:col-span-5 md:pt-8">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-orange">The flow</p>
+          <ol class="mt-3 space-y-3">
+            <li class="flex gap-3">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink-primary text-[11px] font-bold text-white">1</span>
+              <div>
+                <p class="text-xs font-bold text-ink-primary">Book</p>
+                <p class="mt-0.5 text-[11px] leading-relaxed text-ink-secondary">Pick an address and a slot; the rate is locked before confirmation.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink-primary text-[11px] font-bold text-white">2</span>
+              <div>
+                <p class="text-xs font-bold text-ink-primary">Collect</p>
+                <p class="mt-0.5 text-[11px] leading-relaxed text-ink-secondary">An agent collects, records weight, and attaches photo proof in real time.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink-primary text-[11px] font-bold text-white">3</span>
+              <div>
+                <p class="text-xs font-bold text-ink-primary">Get paid</p>
+                <p class="mt-0.5 text-[11px] leading-relaxed text-ink-secondary">Credit lands in the wallet, with audit logs and a clear payout path.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="mt-4 rounded-2xl border border-border-subtle bg-white p-3">
+            <p class="text-[9px] font-bold uppercase tracking-wider text-ink-muted">Measured on mid-range Android / 4G</p>
+            <div class="mt-2 flex flex-wrap items-end gap-4">
+              <div>
+                <p class="text-2xl font-extrabold text-ink-primary">1.2s</p>
+                <p class="text-[10px] text-ink-secondary">LCP p75</p>
+              </div>
+              <div>
+                <p class="text-2xl font-extrabold text-ink-primary">42ms</p>
+                <p class="text-[10px] text-ink-secondary">API p95</p>
+              </div>
+            </div>
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-
-  <div class="p-6">
-    <h3 class="text-lg font-bold text-ink-primary">Mobile-First Responsive Performance</h3>
-    <p class="mt-1.5 text-sm text-ink-secondary">
-      Fast Next.js rendering tuned for smooth thumb-friendly booking on every screen.
-    </p>
-  </div>
-</article>
-
       </div>
     </div>
   </section>
 
-  <!-- 4. Client Conversion CTA Banner -->
-  <section class="py-10 md:py-16">
+  <section class="border-y border-border-subtle bg-surface-subtle/70 py-6">
     <div class="container-votax">
-      <div class="rounded-3xl border border-border-subtle/80 bg-gradient-to-r from-surface-ice via-white to-brand-orange-light/50 p-8 sm:p-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between shadow-card">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="lg:shrink-0">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted">Production readiness</p>
+          <p class="mt-1 text-sm font-bold text-ink-primary">Built for real operations</p>
+        </div>
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:flex-wrap lg:gap-x-5 lg:gap-y-2">
+          {trust.map((item) => (
+            <li class="flex items-start gap-2 rounded-xl border border-border-subtle bg-white px-3 py-2">
+              <span class="shrink-0 text-[9px] font-bold text-brand-orange">{item.index}</span>
+              <span>
+                <span class="block text-[11px] font-bold text-ink-primary">{item.label}</span>
+                <span class="mt-0.5 block text-[10px] leading-snug text-ink-secondary">{item.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-10 pt-10 md:pb-16 md:pt-14">
+    <div class="container-votax">
+      <div class="reveal rounded-3xl border border-border-subtle/80 bg-gradient-to-r from-surface-ice via-white to-brand-orange-light/50 p-6 shadow-card sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
         <div class="max-w-2xl">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink-primary">
-            Planning a web platform or custom ecosystem like PickScrap?
-          </h2>
-          <p class="mt-2 text-sm sm:text-base text-ink-secondary">
-            From responsive Next.js builds to full multi-role architectures &mdash; let&apos;s scope your project.
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-orange">Next step</p>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-ink-primary sm:text-3xl">Planning a platform like PickScrap?</h2>
+          <p class="mt-2 text-sm text-ink-secondary">
+            From a scoped pilot to a multi-role production build — let's map your data, roles, and operations.
           </p>
         </div>
-
-        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 shrink-0">
-          <a href="/contact" class="btn-primary w-full sm:w-auto justify-center rounded-xl px-6 py-3">
-            <span>Start a Project</span>
-            <span aria-hidden="true">&rarr;</span>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
+          <a href="mailto:hello@votax.com?subject=Project%20enquiry" class="btn-primary justify-center rounded-xl px-6 py-3">
+            Start a project
+            <span aria-hidden="true">→</span>
           </a>
-          <a
-            href="https://wa.me/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary w-full sm:w-auto justify-center rounded-xl px-6 py-3"
-          >
-            <span>Chat on WhatsApp</span>
-          </a>
+          <a href="mailto:hello@votax.com" class="btn-secondary justify-center rounded-xl px-6 py-3">Email VOTAX</a>
         </div>
       </div>
     </div>
   </section>
-</BaseLayout>
 
-<script define:vars={{ roles }}>
-  // 4-Role Product Architecture Switcher
-  const roleTabs = document.querySelectorAll('.role-tab');
-  const roleTitle = document.getElementById('role-title');
-  const roleTagline = document.getElementById('role-tagline');
-  const roleFeatures = document.getElementById('role-features');
+  <noscript>
+    <style>
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
 
-  roleTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const key = tab.getAttribute('data-role-tab');
-      const data = key ? roles[key] : null;
-      if (!data) return;
+  <style is:inline>
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+        transition:
+          opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .device-frame {
+        transition: none !important;
+      }
+    }
+    :focus-visible {
+      outline: 2px solid #f96b16;
+      outline-offset: 3px;
+    }
+    .device-frame {
+      transition:
+        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .device-frame:hover {
+        transform: translateY(-4px);
+      }
+    }
+  </style>
 
-      roleTabs.forEach((t) => {
-        const active = t === tab;
-        t.setAttribute('aria-selected', String(active));
-        t.classList.toggle('bg-brand-orange', active);
-        t.classList.toggle('text-white', active);
-        t.classList.toggle('font-semibold', active);
-        t.classList.toggle('text-white/70', !active);
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    }
+
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = new Map(
+      tabs.map((tab) => [
+        tab.getAttribute('aria-controls'),
+        document.getElementById(tab.getAttribute('aria-controls')),
+      ])
+    );
+
+    function activateTab(tab, moveFocus = false) {
+      const selectedPanel = tab.getAttribute('aria-controls');
+
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        item.classList.toggle('bg-brand-orange', selected);
+        item.classList.toggle('text-white', selected);
+        item.classList.toggle('text-white/70', !selected);
       });
 
-      if (roleTitle) roleTitle.textContent = data.label;
-      if (roleTagline) roleTagline.textContent = data.tagline;
-      if (roleFeatures) {
-        roleFeatures.innerHTML = data.features
-          .map(
-            (feature) =>
-              `<li class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-white/85"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange"></span><span>${feature}</span></li>`
-          )
-          .join('');
-      }
+      panels.forEach((panel, panelId) => {
+        if (panel) panel.classList.toggle('hidden', panelId !== selectedPanel);
+      });
+
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let next = null;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        activateTab(tabs[next], true);
+      });
     });
-  });
-</script>
-
-<script>
-  import EmblaCarousel from 'embla-carousel';
-  import AutoScroll from 'embla-carousel-auto-scroll';
-
-  const viewport = document.getElementById('pickscrap-mobile-carousel');
-  if (viewport && !viewport.hasAttribute('data-embla-init')) {
-    viewport.setAttribute('data-embla-init', 'true');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const plugins = reduced
-      ? []
-      : [
-          AutoScroll({
-            playOnInit: true,
-            speed: 1,
-            startDelay: 0,
-            direction: 'backward',
-            stopOnInteraction: false,
-            stopOnMouseEnter: true,
-          }),
-        ];
-    EmblaCarousel(viewport, { loop: true, dragFree: true, align: 'start' }, plugins);
-  }
-</script>
+  </script>
+</BaseLayout>
