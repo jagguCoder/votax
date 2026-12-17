@@ -183,14 +183,14 @@ const videoShowcase = [
           <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="mailto:hello@votax.com?subject=PickScrap%20like%20project"
-              class="btn-primary justify-center rounded-xl px-6 py-3"
+              class="btn-primary w-full sm:w-auto"
             >
               Build something similar
               <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
               </svg>
             </a>
-            <a href="#architecture" class="btn-secondary justify-center rounded-xl px-6 py-3">
+            <a href="#architecture" class="btn-secondary w-full sm:w-auto">
               Explore the architecture
               <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5l4-4" />
@@ -215,7 +215,7 @@ const videoShowcase = [
                   <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-600"></span>
                   <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-500"></span>
                   <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-orange"></span>
-                  <p class="ml-2 truncate text-[11px] font-medium text-slate-400">pickscrap · production build</p>
+                  <p class="ml-2 text-[11px] font-medium text-slate-400">pickscrap<span class="hidden sm:inline"> · production build</span></p>
                 </div>
                 <p class="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-brand-orange/25 bg-brand-orange/10 px-2 py-1 text-[9px] font-semibold tracking-wider text-brand-orange">
                   <span class="relative flex h-1.5 w-1.5">
@@ -228,12 +228,12 @@ const videoShowcase = [
 
               <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#09131f] text-white">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5">
-                  <p class="flex min-w-0 items-center gap-2 text-[10px] font-semibold text-white/90">
+                  <p class="flex min-w-0 flex-wrap items-center gap-2 text-[10px] font-semibold text-white/90">
                     <span class="relative flex h-1.5 w-1.5 shrink-0">
                       <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                       <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                     </span>
-                    <span class="truncate">PRODUCTION BUILD · Next.js · Latency 42ms</span>
+                    <span class="flex flex-wrap items-center gap-x-2">PRODUCTION BUILD · Next.js · Latency 42ms</span>
                   </p>
                   <p class="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[9px] font-medium text-white/60">API v1</p>
                 </div>
@@ -423,7 +423,7 @@ const videoShowcase = [
                 tabindex={index === 0 ? 0 : -1}
                 data-portal-tab={key}
                 class:list={[
-                  'rounded-xl px-3 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1b2a]',
+                  'min-h-11 rounded-xl px-3 py-2 text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1b2a]',
                   index === 0 ? 'bg-brand-orange text-white' : 'text-white/70 hover:text-white',
                 ]}
               >
@@ -874,11 +874,11 @@ const videoShowcase = [
           </p>
         </div>
         <div class="mt-5 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
-          <a href="mailto:hello@votax.com?subject=Project%20enquiry" class="btn-primary justify-center rounded-xl px-6 py-3">
+          <a href="mailto:hello@votax.com?subject=Project%20enquiry" class="btn-primary w-full sm:w-auto">
             Start a project
             <span aria-hidden="true">→</span>
           </a>
-          <a href="mailto:hello@votax.com" class="btn-secondary justify-center rounded-xl px-6 py-3">Email VOTAX</a>
+          <a href="mailto:hello@votax.com" class="btn-secondary w-full sm:w-auto">Email VOTAX</a>
         </div>
       </div>
     </div>

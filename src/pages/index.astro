@@ -67,7 +67,7 @@ const pillars = [
 
           <!-- CTAs -->
           <div class="mt-8 flex flex-wrap items-center gap-3.5">
-            <a href="#products" class="btn-primary rounded-xl px-6 py-3">
+            <a href="#products" class="btn-primary w-full sm:w-auto">
               <span>Explore Our Products</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
@@ -75,7 +75,7 @@ const pillars = [
               href="https://fluxfx.votax.website/"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-secondary rounded-xl px-6 py-3"
+              class="btn-secondary w-full sm:w-auto"
             >
               <span>Explore FluxFX</span>
               <span aria-hidden="true">&#8599;</span>
@@ -164,7 +164,7 @@ const pillars = [
         {products.map((product) => (
           <article
             class:list={[
-              'group relative flex flex-col justify-between rounded-2xl border p-7 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card',
+              'group relative flex flex-col justify-between rounded-3xl border p-7 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card',
               product.featured
                 ? 'border-surface-ice-strong bg-surface-ice-strong/55'
                 : 'border-border-subtle bg-white',
@@ -245,14 +245,14 @@ const pillars = [
               href="https://fluxfx.votax.website/"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-primary rounded-xl px-6 py-3 w-full sm:w-auto lg:w-56 justify-center"
+              class="btn-primary w-full sm:w-auto"
             >
               <span>Visit FluxFX</span>
               <span aria-hidden="true">&#8599;</span>
             </a>
             <a
               href="/products/fluxfx"
-              class="btn-secondary rounded-xl px-6 py-3 w-full sm:w-auto lg:w-56 justify-center"
+              class="btn-secondary w-full sm:w-auto"
             >
               <span>Product Overview</span>
               <span aria-hidden="true">&rarr;</span>
@@ -290,11 +290,11 @@ const pillars = [
             </div>
 
             <div class="mt-7 flex flex-wrap items-center gap-3">
-              <a href="/work/pickscrap" class="btn-primary rounded-xl px-6 py-3">
+              <a href="/work/pickscrap" class="btn-primary w-full sm:w-auto">
                 <span>View Case Study</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
-              <a href="/contact" class="btn-secondary rounded-xl px-6 py-3">
+              <a href="/contact" class="btn-secondary w-full sm:w-auto">
                 <span>Start Similar Project</span>
               </a>
             </div>
@@ -406,8 +406,8 @@ const pillars = [
             Discover our products, our vision, and what we&apos;re building for the future.
           </p>
         </div>
-        <a href="/products" class="btn-primary rounded-xl px-7 py-3 shrink-0">
-          <span>Explore Products</span>
+        <a href="/products/fluxfx" class="btn-primary w-full sm:w-auto">
+          <span>Explore FluxFX</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
       </div>

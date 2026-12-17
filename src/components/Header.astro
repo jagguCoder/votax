@@ -3,7 +3,7 @@ const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Products', href: '/products', hasDropdown: true },
+  { label: 'Products', href: '/products/fluxfx', hasDropdown: true },
   { label: 'Work', href: '/work/pickscrap' },
   { label: 'Partners', href: '/partners' },
   { label: 'About', href: '/about' },
@@ -40,7 +40,7 @@ const isActive = (href: string) => {
 <header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-border-subtle/70">
   <div class="container-votax flex h-20 items-center justify-between">
     <!-- Brand Logo -->
-    <a href="/" class="inline-flex items-center select-none group" aria-label="VOTAX Home">
+    <a href="/" class="min-h-11 inline-flex items-center select-none group" aria-label="VOTAX Home">
       <span class="text-2xl font-extrabold tracking-tight text-ink-primary flex items-center">
         VOTA<span class="relative inline-block ml-[1px]">
           <svg
@@ -86,7 +86,7 @@ const isActive = (href: string) => {
                   href={link.href}
                   aria-haspopup="true"
                   class:list={[
-                    'relative inline-flex items-center gap-1 py-1 text-sm font-medium transition-colors',
+                    'min-h-11 relative inline-flex items-center gap-1 py-1 text-sm font-medium transition-colors',
                     active
                       ? 'text-ink-primary font-semibold'
                       : 'text-ink-secondary hover:text-ink-primary',
@@ -131,7 +131,7 @@ const isActive = (href: string) => {
                                 href={item.href}
                                 target={item.external ? '_blank' : undefined}
                                 rel={item.external ? 'noopener noreferrer' : undefined}
-                                class="block rounded-xl p-2.5 transition-colors hover:bg-surface-ice/70"
+                                class="block min-h-11 rounded-xl p-2.5 transition-colors hover:bg-surface-ice/70"
                               >
                                 <span class="inline-flex items-center gap-2 text-sm font-semibold text-ink-primary">
                                   <span>{item.name}</span>
@@ -165,7 +165,7 @@ const isActive = (href: string) => {
                                 href={item.href}
                                 target={item.external ? '_blank' : undefined}
                                 rel={item.external ? 'noopener noreferrer' : undefined}
-                                class="block rounded-xl p-2.5 transition-colors hover:bg-surface-subtle"
+                                class="block min-h-11 rounded-xl p-2.5 transition-colors hover:bg-surface-subtle"
                               >
                                 <span class="inline-flex items-center gap-1 text-sm font-semibold text-ink-primary">
                                   <span>{item.name}</span>
@@ -187,10 +187,10 @@ const isActive = (href: string) => {
                     <div class="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between px-2.5">
                       <span class="text-xs text-ink-muted">Explore the full Votax ecosystem</span>
                       <a
-                        href="/products"
-                        class="inline-flex items-center gap-1 text-xs font-semibold text-brand-orange hover:text-brand-orange-hover transition-colors"
+                        href="/products/fluxfx"
+                        class="min-h-11 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange hover:text-brand-orange-hover transition-colors"
                       >
-                        <span>View all products</span>
+                        <span>FluxFX overview</span>
                         <span aria-hidden="true">&rarr;</span>
                       </a>
                     </div>
@@ -205,7 +205,7 @@ const isActive = (href: string) => {
               <a
                 href={link.href}
                 class:list={[
-                  'relative py-1 text-sm font-medium transition-colors',
+                  'min-h-11 min-w-11 inline-flex items-center relative py-1 text-sm font-medium transition-colors',
                   active
                     ? 'text-ink-primary font-semibold'
                     : 'text-ink-secondary hover:text-ink-primary',
@@ -224,7 +224,7 @@ const isActive = (href: string) => {
 
     <!-- Desktop CTA -->
     <div class="hidden lg:flex items-center">
-      <a href="/contact" class="btn-primary rounded-full px-5 py-2.5">
+      <a href="/contact" class="btn-primary">
         <span>Start a Project</span>
         <svg
           class="h-4 w-4"
@@ -248,7 +248,7 @@ const isActive = (href: string) => {
     <button
       id="mobile-menu-toggle"
       type="button"
-      class="inline-flex lg:hidden items-center justify-center rounded-lg p-2 text-ink-primary hover:bg-surface-subtle transition-colors"
+      class="min-h-11 min-w-11 inline-flex lg:hidden items-center justify-center rounded-lg p-2 text-ink-primary hover:bg-surface-subtle transition-colors"
       aria-controls="mobile-menu"
       aria-expanded="false"
       aria-label="Toggle navigation menu"
@@ -270,7 +270,7 @@ const isActive = (href: string) => {
             <details class="group">
               <summary
                 class:list={[
-                  'flex cursor-pointer list-none items-center justify-between py-2 text-sm font-medium rounded-lg px-3 transition-colors',
+                  'min-h-11 flex cursor-pointer list-none items-center justify-between py-2 text-sm font-medium rounded-lg px-3 transition-colors',
                   active
                     ? 'bg-brand-orange-light text-brand-orange font-semibold'
                     : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary',
@@ -306,7 +306,7 @@ const isActive = (href: string) => {
                           href={item.href}
                           target={item.external ? '_blank' : undefined}
                           rel={item.external ? 'noopener noreferrer' : undefined}
-                          class="block py-1 text-sm text-ink-secondary hover:text-ink-primary"
+                          class="block min-h-11 py-1 text-sm text-ink-secondary hover:text-ink-primary"
                         >
                           {item.name}{item.external ? ' ↗' : ''}
                         </a>
@@ -326,7 +326,7 @@ const isActive = (href: string) => {
                           href={item.href}
                           target={item.external ? '_blank' : undefined}
                           rel={item.external ? 'noopener noreferrer' : undefined}
-                          class="block py-1 text-sm text-ink-secondary hover:text-ink-primary"
+                          class="block min-h-11 py-1 text-sm text-ink-secondary hover:text-ink-primary"
                         >
                           {item.name}{item.external ? ' ↗' : ''}
                         </a>
@@ -343,7 +343,7 @@ const isActive = (href: string) => {
           <a
             href={link.href}
             class:list={[
-              'py-2 text-sm font-medium rounded-lg px-3 transition-colors',
+              'min-h-11 py-2 text-sm font-medium rounded-lg px-3 transition-colors',
               active
                 ? 'bg-brand-orange-light text-brand-orange font-semibold'
                 : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary',
@@ -353,7 +353,7 @@ const isActive = (href: string) => {
           </a>
         );
       })}
-      <a href="/contact" class="btn-primary rounded-full mt-2 w-full justify-center">
+      <a href="/contact" class="btn-primary mt-2 w-full sm:w-auto">
         <span>Start a Project</span>
         <svg
           class="h-4 w-4"

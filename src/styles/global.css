@@ -68,19 +68,31 @@
     padding-right: 1.5rem;
   }
 
-  .btn-primary {
+  .btn-primary,
+  .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      filter 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .btn-primary {
     background: linear-gradient(135deg, #ff7a26 0%, #f55d0a 100%);
     color: #ffffff;
-    font-weight: 600;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 0.625rem;
     box-shadow: var(--shadow-btn-orange);
-    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
   }
 
   .btn-primary:hover {
@@ -88,23 +100,49 @@
     transform: translateY(-1px);
   }
 
+  .btn-primary:active {
+    transform: translateY(0);
+    filter: brightness(0.97);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid #f96b16;
+    outline-offset: 3px;
+  }
+
+  .btn-primary:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+    filter: none;
+    transform: none;
+  }
+
   .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
     background-color: #ffffff;
     color: var(--color-ink-primary);
-    font-weight: 600;
-    font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 0.625rem;
     border: 1px solid var(--color-border-subtle);
-    transition: background-color 150ms ease, border-color 150ms ease;
   }
 
   .btn-secondary:hover {
     background-color: var(--color-surface-subtle);
     border-color: #cbd5e1;
+  }
+
+  .btn-secondary:active {
+    background-color: var(--color-surface-ice);
+    border-color: #cbd5e1;
+    transform: translateY(0);
+  }
+
+  .btn-secondary:focus-visible {
+    outline: 2px solid #f96b16;
+    outline-offset: 3px;
+  }
+
+  .btn-secondary:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
   }
 }
