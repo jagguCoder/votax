@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-brand-orange: #f96b16;
+  --color-brand-orange-hover: #e55a08;
+  --color-brand-orange-light: #fff3eb;
+
+  /* Neutral & Text Colors */
+  --color-ink-primary: #0d1b2a;
+  --color-ink-secondary: #4a5568;
+  --color-ink-muted: #64748b;
+
+  /* Surface Colors */
+  --color-surface-white: #ffffff;
+  --color-surface-ice: #eef6fa;
+  --color-surface-ice-strong: #d4edf6;
+  --color-surface-subtle: #f8fafc;
+  --color-border-subtle: #e6ecf2;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 4px 20px -2px rgba(13, 27, 42, 0.05);
+  --shadow-btn-orange: 0 8px 20px -4px rgba(249, 107, 22, 0.35);
+
+  /* Radii */
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface-white);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-ink-primary);
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+
+  p {
+    color: var(--color-ink-secondary);
+    line-height: 1.65;
+  }
+}
+
+@layer components {
+  .container-votax {
+    width: 100%;
+    max-width: 80rem; /* 1280px */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #ff7a26 0%, #f55d0a 100%);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.625rem;
+    box-shadow: var(--shadow-btn-orange);
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #ffffff;
+    color: var(--color-ink-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--color-border-subtle);
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-surface-subtle);
+    border-color: #cbd5e1;
+  }
+}

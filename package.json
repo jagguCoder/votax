@@ -1,0 +1,22 @@
+{
+  "name": "votax",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@votax572002/fluxfx": "^0.1.8",
+    "astro": "^7.5.2",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-auto-scroll": "^8.6.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,494 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const fluxFxSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'FluxFX',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web',
+  url: 'https://fluxfx.votax.website/',
+  creator: {
+    '@type': 'Organization',
+    name: 'VOTAX',
+  },
+  description:
+    'FluxFX (@votax572002/fluxfx) is an interactive TypeScript animation library by VOTAX with 12 WebGL2 shader effects (Aurora, Ink, Liquid Metal, Prism 3D) and 13 DOM motion effects for HTML, React, Next.js, and Astro.',
+};
+
+const codeSnippets = {
+  html: `<!-- Include FluxFX via jsDelivr CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@votax572002/fluxfx/dist/fluxfx.min.js"></script>
+
+<div data-fx="ink" style="height: 360px;"></div>
+<script>
+  FluxFX.init();
+</script>`,
+  react: `import { Prism3D, TiltCard, Magnetic } from '@votax572002/fluxfx/react';
+
+export function HeroSection() {
+  return (
+    <Prism3D shape="prism" style={{ minHeight: '75vh' }}>
+      <TiltCard maxTilt={10}>
+        <h2>Interactive Card</h2>
+        <Magnetic strength={0.35}>
+          <button>Get Started</button>
+        </Magnetic>
+      </TiltCard>
+    </Prism3D>
+  );
+}`,
+  nextjs: `'use client';
+import { useFX } from '@votax572002/fluxfx/react';
+
+export default function InkBackdrop() {
+  const ref = useFX<HTMLDivElement>('ink', { theme: 'dark' });
+  return <div ref={ref} className="min-h-[320px] rounded-2xl" />;
+}`,
+  astro: `<!-- In any Astro page or layout -->
+<div data-fx="aurora" class="min-h-[320px] rounded-2xl"></div>
+
+<script>
+  import { initFluxAstro } from '@votax572002/fluxfx/astro';
+  initFluxAstro();
+</script>`,
+};
+---
+
+<BaseLayout
+  title="FluxFX by VOTAX — WebGL2 Shaders & Zero-WebGL DOM Motion Library"
+  description="FluxFX (@votax572002/fluxfx) is an interactive TypeScript animation library by VOTAX with 12 WebGL2 shader effects (Aurora, Ink, Liquid Metal, Prism 3D) and 13 DOM motion effects for HTML, React, Next.js, and Astro."
+  keywords="FluxFX, @votax572002/fluxfx, VOTAX FluxFX, WebGL2 animation library, Ink FBO shader, Aurora shader, React motion effects, Next.js WebGL shaders, Astro UI animations, zero-WebGL DOM motion, tilt-3d, FXPlugin"
+  jsonLd={fluxFxSchema}
+>
+  <!-- Hero + Live Interactive Playground (Powered by @votax572002/fluxfx) -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-white via-surface-ice/40 to-white pt-10 pb-10 md:pt-14 md:pb-12">
+    <div class="container-votax">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="mb-8 text-xs text-ink-muted">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="hover:text-ink-primary transition-colors">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/products" class="hover:text-ink-primary transition-colors">Products</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="font-semibold text-ink-primary" aria-current="page">FluxFX</li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6">
+          <span class="inline-flex items-center gap-2 rounded-full bg-brand-orange-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-orange" />
+            Live Engine &middot; FluxFX
+          </span>
+
+          <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight text-ink-primary">
+            WebGL2 Shaders &amp; DOM Motion,{' '}
+            <span class="text-brand-orange">Built for Speed.</span>
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-ink-secondary">
+            <strong>FluxFX</strong> is a TypeScript animation library by VOTAX with <strong>12 WebGL2 shader effects</strong> (<em>Aurora</em>, <em>Ink</em>, <em>Liquid Metal</em>, <em>Prism 3D</em>) and <strong>13 DOM motion effects</strong> for HTML, React, Next.js, and Astro.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="https://fluxfx.votax.website/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary rounded-xl px-6 py-3"
+            >
+              <span>Explore FluxFX Docs</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="#quickstart" class="btn-secondary rounded-xl px-6 py-3">
+              <span>Quickstart Code</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-2 text-xs font-semibold text-ink-secondary">
+            <span class="rounded-lg border border-border-subtle bg-white px-3 py-1.5">12 WebGL2 Shaders</span>
+            <span class="rounded-lg border border-border-subtle bg-white px-3 py-1.5">13 DOM Primitives</span>
+            <span class="rounded-lg border border-border-subtle bg-white px-3 py-1.5">OffscreenCanvas + Auto-Pause</span>
+          </div>
+        </div>
+
+        <!-- Right: Live Interactive Preview Stage (Real FluxFX Engine) -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl border border-border-subtle bg-ink-primary p-4 sm:p-5 shadow-card text-white">
+            <!-- Stage Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span class="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span class="h-2.5 w-2.5 rounded-full bg-brand-orange" />
+                <span class="ml-2 text-xs font-medium text-white/60">Live FluxFX Engine</span>
+              </div>
+
+              <div class="flex items-center gap-1 rounded-xl bg-white/5 p-1 text-xs" role="tablist" aria-label="Interactive FluxFX demos">
+                <button
+                  type="button"
+                  data-demo-tab="ink"
+                  class="demo-tab rounded-lg bg-brand-orange px-3 py-1 font-semibold text-white transition-colors cursor-pointer"
+                >
+                  Ink
+                </button>
+                <button
+                  type="button"
+                  data-demo-tab="pendulum"
+                  class="demo-tab rounded-lg px-3 py-1 font-medium text-white/70 hover:text-white transition-colors cursor-pointer"
+                >
+                  Pendulum
+                </button>
+                <button
+                  type="button"
+                  data-demo-tab="tilt-3d"
+                  class="demo-tab rounded-lg px-3 py-1 font-medium text-white/70 hover:text-white transition-colors cursor-pointer"
+                >
+                  3D Tilt
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Stage Area -->
+            <div class="relative mt-4 flex h-72 sm:h-80 items-center justify-center overflow-hidden rounded-2xl bg-[#09131f] border border-white/10">
+              <!-- Demo 1: Real FluxFX Ink (WebGL2 FBO Shader) -->
+              <div
+                id="demo-ink"
+                class="demo-panel relative flex h-full w-full items-center justify-center overflow-hidden"
+              >
+                <div class="pointer-events-none relative z-10 text-center px-6">
+                  <p class="text-[11px] font-bold uppercase tracking-widest text-brand-orange">WebGL2 FBO Shader</p>
+                  <p class="mt-2 text-2xl font-extrabold text-white">Fluid Ink</p>
+                  <p class="mt-1.5 text-xs text-white/75 max-w-xs mx-auto">
+                    Move or drag your cursor across the canvas to paint real-time WebGL2 fluid ink.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Demo 2: Real FluxFX Pendulum (Physics DOM Motion) -->
+              <div
+                id="demo-pendulum"
+                class="demo-panel hidden relative h-full w-full overflow-hidden"
+              />
+
+              <!-- Demo 3: Real FluxFX 3D Tilt (Zero-WebGL DOM Motion) -->
+              <div
+                id="demo-tilt-3d"
+                class="demo-panel hidden h-full w-full items-center justify-center p-6"
+              >
+                <div
+                  id="flux-tilt-card"
+                  class="relative w-full max-w-xs rounded-2xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md select-none"
+                >
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-orange">Zero-WebGL DOM</p>
+                  <p class="mt-2 text-lg font-bold text-white">Tilt 3D + Glare</p>
+                  <p class="mt-1.5 text-xs text-white/70 leading-relaxed">
+                    Powered by <code>FluxFX.apply(el, &apos;tilt-3d&apos;)</code> — sleeps at 0% CPU when idle.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Capabilities Grid -->
+  <section class="pt-6 pb-14 md:pt-8 md:pb-16">
+    <div class="container-votax">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-orange">Capabilities</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink-primary">
+          Everything You Need for Modern Web Motion
+        </h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
+        <!-- Bento Card 1 (Wide) -->
+        <article class="md:col-span-7 rounded-3xl border border-border-subtle bg-gradient-to-br from-surface-ice/70 via-white to-white p-7 shadow-card">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">12 WebGL2 Shaders</span>
+          <h3 class="mt-2 text-xl font-bold text-ink-primary">Atmospheric Shaders &amp; Fluid FBO Simulations</h3>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Ship high-craft WebGL2 scenes including <strong>Ink</strong>, <strong>Aurora</strong>, <strong>Liquid Metal</strong>, <strong>Prism 3D</strong>, and <strong>Aetheria</strong> without writing raw GLSL boilerplate.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-ink-primary">
+            <span class="rounded-lg bg-white border border-border-subtle px-3 py-1">Ink FBO</span>
+            <span class="rounded-lg bg-white border border-border-subtle px-3 py-1">Aurora</span>
+            <span class="rounded-lg bg-white border border-border-subtle px-3 py-1">Liquid Metal</span>
+            <span class="rounded-lg bg-white border border-border-subtle px-3 py-1">Prism 3D</span>
+          </div>
+        </article>
+
+        <!-- Bento Card 2 (Live Tilt 3D enabled via FluxFX) -->
+        <article id="bento-zero-webgl" class="md:col-span-5 rounded-3xl border border-border-subtle bg-white p-7 shadow-card">
+          <span class="text-xs font-bold uppercase tracking-wider text-ink-muted">13 DOM Primitives</span>
+          <h3 class="mt-2 text-xl font-bold text-ink-primary">Zero-WebGL Motion</h3>
+          <p class="mt-2 text-sm text-ink-secondary leading-relaxed">
+            Add <code class="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[12px] font-mono text-ink-primary">tilt-3d</code>, <code class="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[12px] font-mono text-ink-primary">magnetic</code>, <code class="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[12px] font-mono text-ink-primary">card-stack</code>, <code class="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[12px] font-mono text-ink-primary">motion-scrub</code>, and scroll storytelling with zero canvas overhead.
+          </p>
+        </article>
+
+        <!-- Bento Card 3 -->
+        <article class="md:col-span-5 rounded-3xl border border-border-subtle bg-white p-7 shadow-card">
+          <span class="text-xs font-bold uppercase tracking-wider text-ink-muted">Extensibility</span>
+          <h3 class="mt-2 text-xl font-bold text-ink-primary">FXPlugin Architecture</h3>
+          <p class="mt-2 text-sm text-ink-secondary">
+            Register custom shaders or plug in full 3D engines like <strong>Three.js</strong> while keeping a unified lifecycle API.
+          </p>
+        </article>
+
+        <!-- Bento Card 4 (Wide) -->
+        <article class="md:col-span-7 rounded-3xl border border-border-subtle bg-gradient-to-br from-brand-orange-light/50 via-white to-white p-7 shadow-card">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Production Safety</span>
+          <h3 class="mt-2 text-xl font-bold text-ink-primary">Performance &amp; Accessibility Built-In</h3>
+          <p class="mt-2 text-sm text-ink-secondary leading-relaxed">
+            OffscreenCanvas worker support, adaptive DPR scaling, automatic viewport pausing when off-screen, and automatic respect for <code class="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[12px] font-mono text-ink-primary">prefers-reduced-motion</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framework Quickstart Code Switcher -->
+  <section id="quickstart" class="py-12 md:py-16">
+    <div class="container-votax">
+      <div class="rounded-3xl border border-border-subtle bg-ink-primary p-6 sm:p-10 text-white shadow-card">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-orange">npm install @votax572002/fluxfx</p>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-white">
+              Drop Into Your Stack in Seconds
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-white/5 p-1 text-xs">
+            <button type="button" data-code-tab="html" class="code-tab rounded-lg bg-brand-orange px-3.5 py-1.5 font-semibold text-white cursor-pointer">HTML / CDN</button>
+            <button type="button" data-code-tab="react" class="code-tab rounded-lg px-3.5 py-1.5 font-medium text-white/70 hover:text-white cursor-pointer">React</button>
+            <button type="button" data-code-tab="nextjs" class="code-tab rounded-lg px-3.5 py-1.5 font-medium text-white/70 hover:text-white cursor-pointer">Next.js</button>
+            <button type="button" data-code-tab="astro" class="code-tab rounded-lg px-3.5 py-1.5 font-medium text-white/70 hover:text-white cursor-pointer">Astro</button>
+          </div>
+        </div>
+
+        <div class="relative mt-6 rounded-2xl border border-white/10 bg-[#09131f] p-5 overflow-x-auto">
+          <button
+            id="copy-code-btn"
+            type="button"
+            class="absolute right-4 top-4 rounded-lg border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+          >
+            Copy
+          </button>
+          <pre class="text-xs sm:text-sm leading-relaxed text-sky-100 font-mono"><code id="code-display">{codeSnippets.html}</code></pre>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 pt-2">
+          <p class="text-xs sm:text-sm text-white/70">
+            Ready to explore all 25 effects, shaders, and full API docs?
+          </p>
+          <a
+            href="https://fluxfx.votax.website/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary rounded-xl px-6 py-2.5"
+          >
+            <span>Open fluxfx.votax.website</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Client Hiring Hook -->
+      <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-border-subtle bg-surface-subtle px-6 py-4 text-sm">
+        <p class="text-ink-secondary">
+          Want custom WebGL motion like this on your website?
+        </p>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-1.5 font-semibold text-brand-orange hover:text-brand-orange-hover transition-colors shrink-0"
+        >
+          <span>Book a project call</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { FluxFX } from '@votax572002/fluxfx';
+
+  const demoTabs = document.querySelectorAll<HTMLButtonElement>('.demo-tab');
+  const demoPanels = document.querySelectorAll<HTMLElement>('.demo-panel');
+
+  let activeCleanup: (() => void) | null = null;
+  let swirlRaf: number | null = null;
+  const pageCleanups: Array<() => void> = [];
+
+  function runInkIntroSwirl(el: HTMLElement) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (swirlRaf) cancelAnimationFrame(swirlRaf);
+
+    let cancelled = false;
+    const stopOnUserInput = () => {
+      cancelled = true;
+      if (swirlRaf) cancelAnimationFrame(swirlRaf);
+    };
+    el.addEventListener('pointerdown', stopOnUserInput, { once: true });
+
+    const start = performance.now();
+    const duration = 2600;
+
+    const step = (now: number) => {
+      if (cancelled) return;
+      const t = (now - start) / duration;
+      if (t >= 1) return;
+
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const angle = t * Math.PI * 2;
+        const cx = rect.left + rect.width * (0.5 + 0.24 * Math.sin(angle));
+        const cy = rect.top + rect.height * (0.5 + 0.2 * Math.sin(angle * 2));
+        el.dispatchEvent(
+          new PointerEvent('pointermove', {
+            bubbles: true,
+            clientX: cx,
+            clientY: cy,
+            pointerType: 'mouse',
+          })
+        );
+      }
+      swirlRaf = requestAnimationFrame(step);
+    };
+
+    swirlRaf = requestAnimationFrame(step);
+  }
+
+  function mountDemo(effect: string) {
+    if (swirlRaf) cancelAnimationFrame(swirlRaf);
+    activeCleanup?.();
+    activeCleanup = null;
+
+    if (effect === 'ink') {
+      const el = document.getElementById('demo-ink');
+      if (el) {
+        activeCleanup = FluxFX.apply(el, 'ink', { theme: 'dark' });
+        setTimeout(() => runInkIntroSwirl(el), 180);
+      }
+    } else if (effect === 'pendulum') {
+      const el = document.getElementById('demo-pendulum');
+      if (el) {
+        activeCleanup = FluxFX.apply(el, 'pendulum', {
+          autoSwing: true,
+          draggable: true,
+          cycleOnSwing: true,
+          badge: 'FX',
+          slides: [
+            {
+              q: 'FLUX',
+              a: 'MOTION',
+              qBg: '#09131f',
+              qColor: '#ffffff',
+              aBg: '#f96b16',
+              aColor: '#ffffff',
+            },
+            {
+              q: 'DRAG',
+              a: 'SWING',
+              qBg: '#0d1b2a',
+              qColor: '#e2e8f0',
+              aBg: '#eef6fa',
+              aColor: '#0d1b2a',
+            },
+          ],
+        });
+      }
+    } else if (effect === 'tilt-3d') {
+      const el = document.getElementById('flux-tilt-card');
+      if (el) {
+        activeCleanup = FluxFX.apply(el, 'tilt-3d', {
+          maxTilt: 14,
+          scale: 1.03,
+          glare: true,
+        });
+      }
+    }
+  }
+
+  demoTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-demo-tab') || 'ink';
+
+      demoTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('bg-brand-orange', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('font-semibold', active);
+        t.classList.toggle('text-white/70', !active);
+      });
+
+      demoPanels.forEach((panel) => {
+        const isTarget = panel.id === `demo-${target}`;
+        panel.classList.toggle('hidden', !isTarget);
+        if (panel.id !== 'demo-pendulum') {
+          panel.classList.toggle('flex', isTarget);
+        }
+      });
+
+      // Mount real FluxFX effect after panel becomes visible
+      requestAnimationFrame(() => mountDemo(target));
+    });
+  });
+
+  // Boot default Ink demo on load
+  mountDemo('ink');
+
+  // Eat our own dog food: subtle FluxFX tilt on Zero-WebGL Bento card
+  const zeroWebglCard = document.getElementById('bento-zero-webgl');
+  if (zeroWebglCard) {
+    pageCleanups.push(
+      FluxFX.apply(zeroWebglCard, 'tilt-3d', { maxTilt: 8, scale: 1.02, glare: true })
+    );
+  }
+
+  window.addEventListener('beforeunload', () => {
+    if (swirlRaf) cancelAnimationFrame(swirlRaf);
+    activeCleanup?.();
+    pageCleanups.forEach((fn) => fn());
+  });
+</script>
+
+<script define:vars={{ codeSnippets }}>
+  const codeTabs = document.querySelectorAll('.code-tab');
+  const codeDisplay = document.getElementById('code-display');
+  const copyBtn = document.getElementById('copy-code-btn');
+
+  codeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-code-tab');
+      if (codeDisplay && key && codeSnippets[key]) {
+        codeDisplay.textContent = codeSnippets[key];
+      }
+      codeTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('bg-brand-orange', active);
+        t.classList.toggle('text-white', active);
+        t.classList.toggle('font-semibold', active);
+        t.classList.toggle('text-white/70', !active);
+      });
+    });
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!codeDisplay) return;
+    try {
+      await navigator.clipboard.writeText(codeDisplay.textContent || '');
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
+    } catch {
+      copyBtn.textContent = 'Failed';
+    }
+  });
+</script>
